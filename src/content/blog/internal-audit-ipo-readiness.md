@@ -3,6 +3,7 @@ title: "ก่อนบริษัทจะเข้าตลาดหุ้น
 description: "Internal audit ไม่ใช่เรื่องจับผิดบัญชี แต่คือการวางระบบให้บริษัทพร้อมเปิดบ้านให้คนนอกเข้ามาดู ผมเล่าให้ฟังว่าทำไมธุรกิจที่อยากเข้า IPO ต้องเริ่มจากจุดนี้"
 pubDate: 2026-11-29
 author: "Pongsiri P."
+heroImage: "/blog/internal-audit-ipo-readiness/cover.jpg"
 tags: ["internal-audit", "ipo"]
 ---
 

@@ -3,6 +3,7 @@ title: "ก่อนจะ automate อะไร ลองทำแคตตา�
 description: "ผมลองนั่งลิสต์งานที่อยากให้ AI ทำแทนทั้งหมดออกมาเป็นแคตตาล็อกเดียว แล้วพบว่าตัวแคตตาล็อกเองมีค่ามากกว่าที่คิด"
 pubDate: 2026-11-27
 author: "Pongsiri P."
+heroImage: "/blog/ai-automation-usecase-catalog/cover.jpg"
 tags: ["automation", "ai-agents"]
 ---
 
