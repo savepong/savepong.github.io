@@ -8,6 +8,8 @@
 <section id="hero" class="hero" aria-label="Introduction">
     <div class="hero-fallback" aria-hidden="true"></div>
     <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+    <img class="hero-portrait" src="/pongsiri-portrait.png" width="408" height="612"
+         alt="Pongsiri Pisutakarathada in a navy suit, arms crossed" fetchpriority="high" decoding="async">
     <div class="hero-vignette" aria-hidden="true"></div>
 
     <div class="wrap hero-content">
@@ -92,6 +94,32 @@
         background:
             linear-gradient(to top, var(--bg) 0%, transparent 35%),
             radial-gradient(ellipse at 20% 80%, rgba(7, 8, 10, 0.85), transparent 60%);
+    }
+
+    /* Portrait cutout — stands in front of the orb, fades into the page at the bottom */
+    .hero-portrait {
+        position: absolute;
+        z-index: -1;
+        right: clamp(0px, 6vw, 140px);
+        bottom: 0;
+        height: min(80svh, 640px);
+        width: auto;
+        max-width: none;
+        pointer-events: none;
+        -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 96%);
+        mask-image: linear-gradient(to bottom, #000 62%, transparent 96%);
+        filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.55));
+        animation: portrait-in 1.4s var(--ease) 0.3s both;
+    }
+    @keyframes portrait-in {
+        from { opacity: 0; transform: translateY(24px); }
+        to { opacity: 1; transform: none; }
+    }
+    @media (max-width: 759px) {
+        .hero-portrait { right: -8vw; height: 58svh; opacity: 0.5; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .hero-portrait { animation: none; }
     }
 
     .hero-content { position: relative; }
