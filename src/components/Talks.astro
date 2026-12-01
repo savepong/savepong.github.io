@@ -1,0 +1,189 @@
+---
+// Talks — event posters (newest first), stage photos, and earlier talks.
+type Poster = {
+    src: string;
+    w: number;
+    h: number;
+    title: string;
+    subtitle?: string;
+    event: string;
+    date: string;
+    href?: string;
+};
+
+const posters: Poster[] = [
+    {
+        src: '/talks/ai-dlc-ai-for-developers-2026.jpg', w: 1000, h: 1000,
+        title: 'AI-DLC: The Road to Production',
+        subtitle: 'จาก AI Coding สู่ซอฟต์แวร์ระดับ Production',
+        event: 'AI for Developers Conference · BITEC Buri',
+        date: '30 Nov 2026',
+        href: 'https://artifact.c9n.co/ai-dlc/slides',
+    },
+    {
+        src: '/talks/industrial-ai-developer-summit-2026.jpg', w: 762, h: 1000,
+        title: 'สมการใหม่ของคนทำงาน ในวันที่ AI เปลี่ยนโรงงาน',
+        subtitle: 'Panel',
+        event: 'Industrial AI Developer Summit · Manufacturing Expo 2026, BITEC',
+        date: '20 Jun 2026',
+    },
+    {
+        src: '/talks/ku-ai-agent-openclaw-2026.jpg', w: 1000, h: 1000,
+        title: 'AI Agent & Workflow Automation with OpenClaw',
+        subtitle: 'Day 4 workshop',
+        event: 'Faculty of Engineering, Kasetsart University',
+        date: 'May 2026',
+    },
+    {
+        src: '/talks/sbac-career-blueprint.jpg', w: 1000, h: 1000,
+        title: 'Career Blueprint',
+        subtitle: 'ทักษะแบบไหนที่สถานประกอบการมองหา?',
+        event: 'SBAC Saphanmai',
+        date: '',
+    },
+    {
+        src: '/talks/learncloud-education-forum-2024.jpg', w: 1000, h: 560,
+        title: 'Navigating Your Career Path: Success Through Smart Planning',
+        subtitle: 'กลยุทธ์วาง Career Path อย่างผู้สำเร็จในอาชีพ',
+        event: 'LearnCloud Education Forum 2024',
+        date: '2024',
+    },
+];
+
+const photos = [
+    { src: '/talks/stage-industrial-ai-panel.jpg', w: 1200, h: 900, alt: 'Pongsiri on a panel stage, seated with a microphone' },
+    { src: '/talks/stage-career-lecture.jpg', w: 1200, h: 800, alt: 'Pongsiri presenting a slide on the path from coder to software engineer in a lecture hall' },
+    { src: '/talks/stage-business-model.jpg', w: 1200, h: 675, alt: 'Pongsiri speaking beside a slide on business models' },
+];
+
+const earlier = [
+    { title: 'Microsoft Build & Google I/O', detail: 'Community event speaker', href: '' },
+    { title: 'Thailand Developer Trends 2023', detail: 'GitHub Universe After Party, Bangkok', href: 'https://www.youtube.com/watch?v=8z7vxFGR8JM' },
+    { title: 'Building the Digital Future', detail: 'Next-gen software development & cyber security, Gosoft', href: 'https://www.facebook.com/gosoftCPALL/videos/2378425449159099/' },
+    { title: 'โอกาส จากการ Reskill & Upskill', detail: 'Digital Skill Live', href: 'https://www.facebook.com/ThaiProgrammerSociety/videos/1512297882918033' },
+    { title: 'ประสบการณ์การทำงานจุดเริ่มต้นหลังจากเรียนจบ', detail: 'ชวนกันมานั่งคุย by BUSIT', href: 'https://www.youtube.com/watch?v=ThccXGKhqXE' },
+    { title: 'คำแนะนำถึงคนที่อยากประสบความสำเร็จ ในอาชีพโปรแกรมเมอร์', detail: 'LearnCloud', href: 'https://www.facebook.com/watch/?v=8763738560390441' },
+];
+---
+
+<section id="talks" class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <p class="eyebrow" data-reveal>Talks</p>
+            <h2 class="display h2" data-split>
+                <span class="line"><span>On stage,</span></span>
+                <span class="line"><span style="--d:.1s">sharing <em>the craft.</em></span></span>
+            </h2>
+        </div>
+
+        <ul class="posters">
+            {posters.map((p, i) => (
+                <li class="poster" data-reveal style={`--d:${(i % 3) * 0.08}s`}>
+                    <figure>
+                        <div class="poster-img">
+                            <img src={p.src} width={p.w} height={p.h} alt={`Event poster: ${p.title}`} loading="lazy" decoding="async">
+                        </div>
+                        <figcaption>
+                            <span class="poster-meta mono">{p.date}</span>
+                            {p.href ? (
+                                <a class="poster-title thai-safe" href={p.href} target="_blank" rel="noopener">{p.title} <span aria-hidden="true">↗</span></a>
+                            ) : (
+                                <span class="poster-title thai-safe">{p.title}</span>
+                            )}
+                            {p.subtitle && <span class="poster-sub thai-safe">{p.subtitle}</span>}
+                            <span class="poster-event">{p.event}</span>
+                        </figcaption>
+                    </figure>
+                </li>
+            ))}
+        </ul>
+
+        <div class="photos" data-reveal>
+            {photos.map((ph) => (
+                <img src={ph.src} width={ph.w} height={ph.h} alt={ph.alt} loading="lazy" decoding="async">
+            ))}
+        </div>
+
+        <div class="earlier" data-reveal>
+            <h3 class="earlier-label mono">Earlier</h3>
+            <ul class="earlier-list">
+                {earlier.map((t) => (
+                    <li>
+                        {t.href ? (
+                            <a class="earlier-title thai-safe" href={t.href} target="_blank" rel="noopener">{t.title} <span aria-hidden="true">↗</span></a>
+                        ) : (
+                            <span class="earlier-title">{t.title}</span>
+                        )}
+                        <span class="earlier-detail">{t.detail}</span>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </div>
+</section>
+
+<style>
+    .posters {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        columns: 1;
+        column-gap: 32px;
+    }
+    @media (min-width: 640px) { .posters { columns: 2; } }
+    @media (min-width: 1100px) { .posters { columns: 3; } }
+    .poster { break-inside: avoid; margin: 0 0 40px; }
+    .poster figure { margin: 0; }
+    .poster-img {
+        overflow: hidden;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--bg-3);
+    }
+    .poster-img img {
+        display: block;
+        width: 100%;
+        height: auto;
+        transition: transform 0.8s var(--ease);
+    }
+    .poster:hover .poster-img img { transform: scale(1.02); }
+    .poster figcaption { display: grid; gap: 4px; padding-top: 16px; }
+    .poster-meta { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .poster-title { font-size: 18px; line-height: 1.35; color: var(--ink); text-decoration: none; }
+    a.poster-title:hover { color: var(--coral); }
+    .poster-sub { color: var(--ink-2); font-size: 14px; }
+    .poster-event { color: var(--muted); font-size: 14px; }
+
+    .photos {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin: 24px 0 64px;
+    }
+    @media (min-width: 760px) { .photos { grid-template-columns: repeat(3, 1fr); } }
+    .photos img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        filter: grayscale(0.25);
+    }
+
+    .earlier-label { color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 400; margin: 0 0 16px; }
+    .earlier-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+    .earlier-list li {
+        display: grid;
+        gap: 4px;
+        padding: 18px 0;
+        border-top: 1px solid var(--line);
+    }
+    @media (min-width: 760px) {
+        .earlier-list li { grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: baseline; }
+    }
+    .earlier-title { font-size: 16px; color: var(--ink); text-decoration: none; }
+    a.earlier-title:hover { color: var(--coral); }
+    .earlier-detail { color: var(--muted); font-size: 14px; }
+</style>

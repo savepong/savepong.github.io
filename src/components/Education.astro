@@ -1,5 +1,5 @@
 ---
-// Education & credentials — compact two-column index.
+// Education & certifications — compact two-column index.
 const academics = [
     { title: 'M.B.A., Strategic Management', detail: 'Rattana Bundit University', meta: '2018 – 2020' },
     { title: 'B.B.A., Information Systems', detail: 'Rajamangala University of Technology Tawan-ok · First-Class Honors', meta: '2013 – 2014' },
@@ -12,24 +12,16 @@ const certifications = [
     { title: 'Certified SAFe® 5 Agilist', detail: 'Scaled Agile, Inc.', meta: 'Dec 2021' },
 ];
 
-const speaking = [
-    { title: 'Microsoft Build & Google I/O', detail: 'Speaker', meta: '' },
-    { title: 'Thailand Developer Trends 2023', detail: 'GitHub Universe After Party, Bangkok', meta: '2023' },
-    { title: 'Building the Digital Future', detail: 'Next-gen software development & cyber security, Gosoft', meta: '' },
-    { title: 'Career talks', detail: 'Digital Skill Live, BUSIT, LearnCloud', meta: '' },
-];
-
 const groups = [
     { label: 'Academic', items: academics },
     { label: 'Certifications', items: certifications },
-    { label: 'Speaking', items: speaking },
 ];
 ---
 
 <section id="education" class="section">
     <div class="wrap">
         <div class="section-head">
-            <p class="eyebrow" data-reveal>Credentials &amp; talks</p>
+            <p class="eyebrow" data-reveal>Credentials</p>
             <h2 class="display h2" data-split>
                 <span class="line"><span>Learning in <em>public.</em></span></span>
             </h2>
@@ -57,7 +49,7 @@ const groups = [
 <style>
     .cred-grid { display: grid; grid-template-columns: 1fr; gap: 56px; }
     @media (min-width: 760px) { .cred-grid { grid-template-columns: 1fr 1fr; gap: 48px; } }
-    @media (min-width: 1100px) { .cred-grid { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
+    @media (min-width: 1100px) { .cred-grid { gap: 64px; } }
     .cred-label { color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 400; margin: 0 0 16px; }
     .cred-list { list-style: none; margin: 0; padding: 0; }
     .cred {
