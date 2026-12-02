@@ -131,18 +131,18 @@
     }
 
     /* Portrait — plain photo, head to chest, standing on the meta rule in the right column.
-       Source rows 70–420 of the 408×612 cutout (empty space above the head trimmed).
+       Source rows 70–395 (waist up) of the 408×612 cutout (empty space above the head trimmed).
        Hidden on phones; the nav shows a small head-and-shoulders mark instead. */
     /* Two columns on tablet/desktop: text left, photo centred in the right half of the
        content width, standing on the meta rule. Content width = 100% - 2 gutters. */
     .hero-meta > .hero-portrait {
-        --pw: min(40vw, 600px);
+        --pw: min(54vw, 800px, calc((100svh - 260px) * 408 / 325));
         display: block;
         position: absolute;
         bottom: 100%;
         right: calc(var(--gutter) + (100% - 2 * var(--gutter)) / 4 - var(--pw) / 2);
         width: var(--pw);
-        aspect-ratio: 408 / 390;
+        aspect-ratio: 408 / 325;
         pointer-events: none;
     }
     .portrait-crop {
@@ -163,8 +163,8 @@
     .portrait-orb {
         position: absolute;
         left: 50%;
-        top: 40%;
-        width: 118%;
+        top: 44%;
+        width: 80%;
         aspect-ratio: 1;
         transform: translate(-50%, -50%);
         border-radius: 50%;
@@ -513,11 +513,11 @@
                     const hr = hero.getBoundingClientRect();
                     const pr = photo.getBoundingClientRect();
                     const cx = pr.left - hr.left + pr.width / 2;
-                    const cy = pr.top - hr.top + pr.height * 0.4;
+                    const cy = pr.top - hr.top + pr.height * 0.44;
                     baseX = (cx / w) * 2 * halfW - halfW;
                     baseY = halfH - (cy / h) * 2 * halfH;
-                    // orb diameter ≈ 1.18 × photo width, matching the CSS orb
-                    baseScale = (pr.width * 1.18) / 2 / (1.55 * pxPerUnit);
+                    // orb diameter ≈ 0.8 × photo width, matching the CSS orb
+                    baseScale = (pr.width * 0.8) / 2 / (1.55 * pxPerUnit);
                 } else {
                     baseX = Math.min(2.4, 1.0 + (w / h) * 0.75);
                     baseY = 0.25;
