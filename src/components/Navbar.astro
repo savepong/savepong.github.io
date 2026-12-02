@@ -14,7 +14,7 @@ const links = [
 <header class="site-nav" id="site-nav">
     <div class="nav-inner">
         <a href="/" class="wordmark" aria-label="savepong — home">
-            <span class="wordmark-dot" aria-hidden="true"></span>
+            <span class="wordmark-face" aria-hidden="true"></span>
             savepong
         </a>
 
@@ -65,12 +65,11 @@ const links = [
         letter-spacing: -0.01em;
         font-size: 16px;
     }
-    .wordmark-dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: var(--grad);
-        box-shadow: 0 0 16px rgba(255, 107, 74, 0.6);
+    /* Head-and-shoulders crop of the portrait as the site mark */
+    .wordmark-face {
+        width: 34px;
+        height: 34px;
+        background: url(/pongsiri-portrait.png) 50% 8% / 210% auto no-repeat;
     }
     .nav-links {
         display: flex;
