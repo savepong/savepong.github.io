@@ -36,10 +36,21 @@
         </div>
     </div>
 
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <filter id="cutout-edge" color-interpolation-filters="sRGB">
+            <!-- shave 1px off the remove.bg alpha edge so no light halo shows on the orb -->
+            <feMorphology in="SourceAlpha" operator="erode" radius="1" result="a"/>
+            <feGaussianBlur in="a" stdDeviation="0.6" result="ab"/>
+            <feComposite in="SourceGraphic" in2="ab" operator="in"/>
+        </filter>
+    </svg>
     <div class="wrap hero-meta mono" data-reveal style="--d:.9s">
-        <div class="hero-portrait">
-            <img src="/pongsiri-portrait.png" width="408" height="612"
-                 alt="Pongsiri Pisutakarathada in a navy suit, arms crossed" fetchpriority="high" decoding="async">
+        <div class="hero-portrait" id="hero-portrait">
+            <div class="portrait-orb" aria-hidden="true"></div>
+            <div class="portrait-crop">
+                <img src="/pongsiri-portrait.png" width="408" height="612"
+                     alt="Pongsiri Pisutakarathada in a navy suit, arms crossed" fetchpriority="high" decoding="async">
+            </div>
         </div>
         <div><span class="meta-k">Currently</span><span>CTO, Code Passion</span></div>
         <div class="hide-sm"><span class="meta-k">Community</span><span>Thai Programmer Association</span></div>
@@ -122,29 +133,57 @@
     /* Portrait — plain photo, head to chest, standing on the meta rule in the right column.
        Source rows 70–420 of the 408×612 cutout (empty space above the head trimmed).
        Hidden on phones; the nav shows a small head-and-shoulders mark instead. */
+    /* Two columns on tablet/desktop: text left, photo centred in the right half of the
+       content width, standing on the meta rule. Content width = 100% - 2 gutters. */
     .hero-meta > .hero-portrait {
+        --pw: min(40vw, 600px);
         display: block;
         position: absolute;
-        right: var(--gutter);
         bottom: 100%;
-        width: min(46vw, 660px);
-        aspect-ratio: 408 / 350;
-        overflow: hidden;
+        right: calc(var(--gutter) + (100% - 2 * var(--gutter)) / 4 - var(--pw) / 2);
+        width: var(--pw);
+        aspect-ratio: 408 / 390;
         pointer-events: none;
     }
-    .hero-portrait img {
+    .portrait-crop {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+    }
+    .portrait-crop img {
         display: block;
         width: 100%;
         height: auto;
         max-width: none;
         margin-top: -17%;
+        filter: url(#cutout-edge);
+    }
+    /* CSS orb behind the photo — first paint, and the fallback when WebGL is off.
+       The WebGL orb is moved to the same spot in script (see placeOrb). */
+    .portrait-orb {
+        position: absolute;
+        left: 50%;
+        top: 40%;
+        width: 118%;
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background:
+            radial-gradient(circle at 30% 30%, rgba(255, 154, 107, 0.55), transparent 45%),
+            radial-gradient(circle at 70% 70%, rgba(46, 196, 182, 0.45), transparent 50%),
+            radial-gradient(circle at 50% 50%, #15171c 0%, #07080a 70%);
+        box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.8), 0 0 160px rgba(255, 107, 74, 0.12);
+        transition: opacity 1.2s var(--ease);
+    }
+    .hero.gl-ready .portrait-orb { opacity: 0; }
+    @media (min-width: 760px) {
+        .hero-fallback { display: none; }
+    }
+    @media (min-width: 1100px) {
+        .hero-title { font-size: clamp(96px, 10.5vw, 176px); }
     }
     @media (max-width: 759px) {
         .hero-meta > .hero-portrait { display: none; }
-    }
-    /* With the photo there, the orb would sit behind it — keep the right side quiet. */
-    @media (min-width: 760px) {
-        .hero-canvas, .hero-fallback { display: none; }
     }
 
     .hero-meta {
@@ -464,14 +503,32 @@
                 // Portrait phones: smaller orb, lifted clear of the headline
                 baseX = 0.15; baseY = 1.6; baseScale = 0.6;
             } else {
-                const aspect = w / h;
-                baseX = Math.min(2.4, 1.0 + aspect * 0.75);
-                baseY = 0.25;
-                baseScale = 1;
+                // Tablet/desktop: sit the orb right behind the portrait (same spot and size
+                // as the CSS .portrait-orb), converting the photo's pixel box to world units.
+                const halfH = Math.tan((35 / 2) * Math.PI / 180) * 9;
+                const halfW = halfH * (w / h);
+                const pxPerUnit = h / 2 / halfH;
+                const photo = document.getElementById('hero-portrait');
+                if (photo) {
+                    const hr = hero.getBoundingClientRect();
+                    const pr = photo.getBoundingClientRect();
+                    const cx = pr.left - hr.left + pr.width / 2;
+                    const cy = pr.top - hr.top + pr.height * 0.4;
+                    baseX = (cx / w) * 2 * halfW - halfW;
+                    baseY = halfH - (cy / h) * 2 * halfH;
+                    // orb diameter ≈ 1.18 × photo width, matching the CSS orb
+                    baseScale = (pr.width * 1.18) / 2 / (1.55 * pxPerUnit);
+                } else {
+                    baseX = Math.min(2.4, 1.0 + (w / h) * 0.75);
+                    baseY = 0.25;
+                    baseScale = 1;
+                }
             }
         }
         resize();
         window.addEventListener('resize', resize);
+        // the meta row (and the photo in it) slides in on load; re-measure once it settles
+        setTimeout(resize, 1600);
 
         // --- Input ---
         const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
