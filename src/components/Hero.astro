@@ -144,6 +144,22 @@
         aspect-ratio: 408 / 325;
         pointer-events: none;
     }
+    /* Soft studio light on the backdrop behind the shoulders, so the cutout sits in
+       the scene instead of floating on black. Brand coral/teal, kept very faint. */
+    .hero-portrait::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 38%;
+        width: 150%;
+        aspect-ratio: 1.25;
+        transform: translate(-50%, -50%);
+        background:
+            radial-gradient(closest-side at 50% 50%, rgba(242, 239, 233, 0.10), transparent 70%),
+            radial-gradient(closest-side at 32% 40%, rgba(255, 107, 74, 0.10), transparent 75%),
+            radial-gradient(closest-side at 70% 58%, rgba(46, 196, 182, 0.09), transparent 75%);
+        filter: blur(8px);
+    }
     .portrait-crop {
         position: absolute;
         inset: 0;
@@ -156,6 +172,10 @@
         max-width: none;
         margin-top: -17%;
         filter: url(#cutout-edge);
+    }
+    /* Tablet/desktop: the photo is the hero; the orb stays on phones only. */
+    @media (min-width: 760px) {
+        .hero-canvas, .hero-fallback { display: none; }
     }
     @media (min-width: 1100px) {
         .hero-title { font-size: clamp(96px, 10.5vw, 176px); }
