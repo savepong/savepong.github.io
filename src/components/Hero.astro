@@ -46,7 +46,6 @@
     </svg>
     <div class="wrap hero-meta mono" data-reveal style="--d:.9s">
         <div class="hero-portrait" id="hero-portrait">
-            <div class="portrait-orb" aria-hidden="true"></div>
             <div class="portrait-crop">
                 <img src="/pongsiri-portrait.png" width="408" height="612"
                      alt="Pongsiri Pisutakarathada in a navy suit, arms crossed" fetchpriority="high" decoding="async">
@@ -157,27 +156,6 @@
         max-width: none;
         margin-top: -17%;
         filter: url(#cutout-edge);
-    }
-    /* CSS orb behind the photo — first paint, and the fallback when WebGL is off.
-       The WebGL orb is moved to the same spot in script (see placeOrb). */
-    .portrait-orb {
-        position: absolute;
-        left: 50%;
-        top: 44%;
-        width: 80%;
-        aspect-ratio: 1;
-        transform: translate(-50%, -50%);
-        border-radius: 50%;
-        background:
-            radial-gradient(circle at 30% 30%, rgba(255, 154, 107, 0.55), transparent 45%),
-            radial-gradient(circle at 70% 70%, rgba(46, 196, 182, 0.45), transparent 50%),
-            radial-gradient(circle at 50% 50%, #15171c 0%, #07080a 70%);
-        box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.8), 0 0 160px rgba(255, 107, 74, 0.12);
-        transition: opacity 1.2s var(--ease);
-    }
-    .hero.gl-ready .portrait-orb { opacity: 0; }
-    @media (min-width: 760px) {
-        .hero-fallback { display: none; }
     }
     @media (min-width: 1100px) {
         .hero-title { font-size: clamp(96px, 10.5vw, 176px); }
@@ -503,32 +481,14 @@
                 // Portrait phones: smaller orb, lifted clear of the headline
                 baseX = 0.15; baseY = 1.6; baseScale = 0.6;
             } else {
-                // Tablet/desktop: sit the orb right behind the portrait (same spot and size
-                // as the CSS .portrait-orb), converting the photo's pixel box to world units.
-                const halfH = Math.tan((35 / 2) * Math.PI / 180) * 9;
-                const halfW = halfH * (w / h);
-                const pxPerUnit = h / 2 / halfH;
-                const photo = document.getElementById('hero-portrait');
-                if (photo) {
-                    const hr = hero.getBoundingClientRect();
-                    const pr = photo.getBoundingClientRect();
-                    const cx = pr.left - hr.left + pr.width / 2;
-                    const cy = pr.top - hr.top + pr.height * 0.44;
-                    baseX = (cx / w) * 2 * halfW - halfW;
-                    baseY = halfH - (cy / h) * 2 * halfH;
-                    // orb diameter ≈ 0.8 × photo width, matching the CSS orb
-                    baseScale = (pr.width * 0.8) / 2 / (1.55 * pxPerUnit);
-                } else {
-                    baseX = Math.min(2.4, 1.0 + (w / h) * 0.75);
-                    baseY = 0.25;
-                    baseScale = 1;
-                }
+                const aspect = w / h;
+                baseX = Math.min(2.4, 1.0 + aspect * 0.75);
+                baseY = 0.25;
+                baseScale = 1;
             }
         }
         resize();
         window.addEventListener('resize', resize);
-        // the meta row (and the photo in it) slides in on load; re-measure once it settles
-        setTimeout(resize, 1600);
 
         // --- Input ---
         const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
