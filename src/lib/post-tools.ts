@@ -15,6 +15,7 @@ const OVERRIDES: Record<string, string[]> = {
     'ai-workflow-preferences-note': ['claude'],
     'future-of-ai-in-development': ['githubcopilot', 'openai'],
     'row-level-webhook-fanout-outage': ['supabase', 'postgresql'],
+    'two-remotes-one-repo': ['git', 'github'],
 };
 
 const TAGS: Record<string, string> = {
@@ -34,6 +35,7 @@ const TAGS: Record<string, string> = {
     bun: 'bun',
     tmux: 'tmux',
     github: 'github',
+    git: 'git',
     openai: 'openai',
     bash: 'gnubash',
 };
